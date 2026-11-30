@@ -90,6 +90,9 @@
         Create <code>turtle_playground.py</code>. Get a screen, set its size and title, and start the event loop.
         With nothing registered yet, the loop simply waits.
       </p>
+      <p>
+        Add the required interpreter directive and header content at this point so you don't forget it later.
+      </p>
       <div class="small text-muted">turtle_playground.py</div>
 <!-- <pre class="bg-light border rounded p-3"><code>import turtle
 
@@ -308,8 +311,9 @@ class Painter(turtle.Turtle):
         screen.ontimer(update_title, 200)
 
     update_title()</code></pre> -->
-    <div class="d-flex justify-content-center">
-      <img src="/py/images/Turtles-pt7-py.png" alt="Python source code - step 7" class="img-fluid border rounded" width="564">
+      <div class="d-flex justify-content-center">
+        <img src="/py/images/Turtles-pt7-py.png" alt="Python source code - step 7" class="img-fluid border rounded" width="564">
+      </div>
     </div>
     <div class="card-footer">
       <strong>Checkpoint:</strong> the window title updates as you move the turtle and toggle the pen.
@@ -358,9 +362,119 @@ class Painter(turtle.Turtle):
     </ul>
   </div>
 
+  <div class="card mb-4">
+    <div class="card-header">
+      <span class="badge bg-secondary me-2">Step 9</span>Test your program and write your name
+    </div>
+    <div class="card-body">
+      <p class="card-text">
+        Now put your finished program to work. You will test every capability, use them to write your
+        first name, and capture a screenshot as demonstration.
+      </p>
+
+      <h3 class="h6">Test each capability</h3>
+      <p class="card-text mb-2">Click the turtle window to give it focus, then check off each one as you confirm it works.</p>
+      <ul class="list-group mb-4">
+        <li class="list-group-item">
+          <div class="form-check mb-0">
+            <input class="form-check-input" type="checkbox" id="chk-move">
+            <label class="form-check-label" for="chk-move">Up / Down arrows move the turtle forward and backward</label>
+          </div>
+        </li>
+        <li class="list-group-item">
+          <div class="form-check mb-0">
+            <input class="form-check-input" type="checkbox" id="chk-turn">
+            <label class="form-check-label" for="chk-turn">Left / Right arrows turn the turtle</label>
+          </div>
+        </li>
+        <li class="list-group-item">
+          <div class="form-check mb-0">
+            <input class="form-check-input" type="checkbox" id="chk-pen">
+            <label class="form-check-label" for="chk-pen">Space lifts and lowers the pen (moving with the pen up leaves no line)</label>
+          </div>
+        </li>
+        <li class="list-group-item">
+          <div class="form-check mb-0">
+            <input class="form-check-input" type="checkbox" id="chk-click">
+            <label class="form-check-label" for="chk-click">Mouse click sends the turtle to the clicked point</label>
+          </div>
+        </li>
+        <li class="list-group-item">
+          <div class="form-check mb-0">
+            <input class="form-check-input" type="checkbox" id="chk-color">
+            <label class="form-check-label" for="chk-color"><kbd>c</kbd> changes the color</label>
+          </div>
+        </li>
+        <li class="list-group-item">
+          <div class="form-check mb-0">
+            <input class="form-check-input" type="checkbox" id="chk-timer">
+            <label class="form-check-label" for="chk-timer">The title bar shows the current position and pen state as you move</label>
+          </div>
+        </li>
+        <li class="list-group-item">
+          <div class="form-check mb-0">
+            <input class="form-check-input" type="checkbox" id="chk-clear">
+            <label class="form-check-label" for="chk-clear"><kbd>x</kbd> clears the drawing</label>
+          </div>
+        </li>
+      </ul>
+
+      <h3 class="h6">Write your name</h3>
+      <p class="card-text mb-2">
+        Press <kbd>x</kbd> to start with a clean canvas, then use the turtle to write your first name.
+        Do not press <kbd>q</kbd> yet.
+      </p>
+      <ul>
+        <li>Lift the pen with Space to move to the start of each letter without drawing.</li>
+        <li>Clicking draws straight lines quickly, which works well for letters like A, K, M, N, V, W, and Z.</li>
+        <li>Use the arrow keys to turn and step for angles. Blocky letters are perfectly fine.</li>
+        <li>Change colors between letters if you like.</li>
+      </ul>
+
+      <h3 class="h6">Capture a screenshot</h3>
+      <p class="card-text mb-2">
+        Leave your name on screen and capture the whole turtle window, including the title bar so your
+        timer event is visible.
+      </p>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="card h-100">
+            <div class="card-header">Windows</div>
+            <div class="card-body">
+              <p class="card-text mb-0">
+                Open <strong>Snipping Tool</strong> (or press <kbd>Win</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>),
+                select the turtle window or drag a rectangle around it, then save the image as a PNG.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card h-100">
+            <div class="card-header">macOS</div>
+            <div class="card-body">
+              <p class="card-text mb-0">
+                Press <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>4</kbd> and drag a rectangle around the turtle
+                window. The image is saved to your Desktop by default. Pressing <kbd>Space</kbd> after the
+                shortcut lets you click the window itself instead of dragging.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="card-text mb-0">
+        Name the file <code>firstname_lastname_turtle.png</code> and keep it with your other lab files.
+        Then press <kbd>q</kbd> to quit your program.
+      </p>
+    </div>
+    <div class="card-footer">
+      <strong>Checkpoint:</strong> you have an image file showing your first name drawn by your own program.
+    </div>
+  </div>
+
+
   <!-- ===== Reflection ===== -->
   <div class="card mb-4">
-    <div class="card-header"><h2 class="h5 mb-0">Reflection Questions</h2></div>
+    <div class="card-header"><h2 class="h5 mb-0">Questions</h2></div>
     <div class="card-body">
       <ol class="mb-0">
         <li>What is the difference between calling <code>painter.move_forward()</code> yourself and registering it with <code>onkey</code>?</li>
@@ -368,12 +482,14 @@ class Painter(turtle.Turtle):
         <li>What does <code>screen.mainloop()</code> do? What happens to the program without it?</li>
         <li>In <code>RainbowPainter</code>, what does <code>super()</code> do? Why is it better than copying the parent’s code?</li>
         <li>Which tkinter features correspond to <code>onkey</code>, <code>ontimer</code>, and <code>mainloop</code>?</li>
+        <li><em>optional</em> Because this is a new exercise this semester, I'd love to hear any feedback. What did you like or dislike? 
+          What would you change for future students? </li>
       </ol>
     </div>
   </div>
 
   <!-- ===== Challenges ===== -->
-  <div class="card mb-4 border-warning">
+  <div class="card mb-4 border-warning" style="display: none;">
     <div class="card-header bg-warning">
       <h2 class="h5 mb-0">Challenge Extensions</h2>
     </div>
@@ -453,14 +569,16 @@ class Painter(turtle.Turtle):
 
   <!-- ===== Submission ===== -->
   <div class="card mb-4">
-    <div class="card-header"><h2 class="h5 mb-0">What to Submit</h2></div>
-    <div class="card-body">
-      <ul class="mb-0">
-        <li>Your completed <code>turtle_playground.py</code></li>
-        <li>Written answers to the reflection questions</li>
-        <li>If you attempted a challenge, a note saying which one and what you learned</li>
-      </ul>
-    </div>
+  <div class="card-header"><h2 class="h5 mb-0">What to Submit</h2></div>
+  <div class="card-body">
+    <ul class="mb-0">
+      <li>Your completed <code>turtle_playground.py</code> Checck the file header once more and make any necessary updates.</li>
+      <li>Your screenshot from Step 9 showing your first name (<code>name_turtle.png</code>)</li>
+      <li>Written answers to the reflection questions</li>
+      <!-- <li>If you attempted a challenge, a note saying which one and what you learned</li> -->
+    </ul>
   </div>
+</div>
+
 
 </section>
