@@ -1,7 +1,7 @@
 <!--
   Lab: Turtle Event Playground (student handout, partial HTML)
   - Assumes Bootstrap 5.x CSS is already loaded by the host page.
-  - No Bootstrap JavaScript is needed (hints use native <details>).
+  - No Bootstrap JavaScript is needed.
   - Wrap in your own container/layout as needed.
 -->
 <section class="turtle-lab">
@@ -9,11 +9,11 @@
   <!-- ===== Overview ===== -->
   <div class="card mb-4 border-primary">
     <div class="card-header bg-primary text-white">
-      <h2 class="h4 mb-0">Lab: Turtle Event Playground</h2>
+      <h2 class="h4 mb-0">Activity: Turtle Event Playground</h2>
     </div>
     <div class="card-body">
       <p class="card-text">
-        Most of the programs that we have built, run from top to bottom and then stop. In this lab you will build
+        Most of the programs that we have built run from top to bottom and then stop. In this lab you will build
         an interactive drawing program with Python's built-in <code>turtle</code> module that starts up
         and then <em>waits for events</em>: key presses, mouse clicks, and a timer.
       </p>
@@ -26,7 +26,7 @@
       </ul>
       <ul class="list-group list-group-flush">
         <li class="list-group-item px-0"><strong>Prerequisites:</strong> classes, methods, inheritance, basic tkinter</li>
-        <li class="list-group-item px-0"><strong>Suggested time:</strong> 45-60 minutes</li>
+        <!-- <li class="list-group-item px-0"><strong>Suggested time:</strong> 45-60 minutes</li> -->
         <li class="list-group-item px-0"><strong>File to create:</strong> <code>turtle_playground.py</code></li>
         <li class="list-group-item px-0"><strong>Install needed:</strong> none (standard library)</li>
       </ul>
@@ -47,12 +47,27 @@
         <dt>Timer event</dt>
         <dd>An event the program schedules for itself, to run some code after a delay.</dd>
       </dl>
-      <p class="small text-muted mt-3 mb-0">
-        Turtle is built on tkinter, so this is the same event model you have already used and introduces a couple of new
-        methods. In tkinter, <code>bind</code> is used for key and mouse events, <code>after</code> is used for timer 
-        events, and <code>mainloop</code> is the same. In turtle, <code>onkey</code>/<code>onclick</code> are like 
-        <code>bind</code>, <code>ontimer</code> is like <code>after</code>, and <code>mainloop</code> will still be used.
-      </p>
+      <div class="small text-muted mt-3 mb-0">
+        <p>
+        Turtle graphics uses Tkinter behind the scenes, so many of the event-handling concepts are the same.
+        </p>
+        <ul>
+          <li>In Tkinter:
+            <ul>
+              <li><code>bind()</code> handles keyboard and mouse events.</li>
+              <li><code>after()</code> schedules timer events.</li>
+              <li><code>mainloop()</code> starts the event loop.</li>
+            </ul>
+          </li>
+          <li>In Turtle:
+            <ul>
+              <li><code>onkey()</code> and <code>onclick()</code> are used for keyboard and mouse events.</li>
+              <li><code>ontimer()</code> schedules timer events.</li>
+              <li><code>mainloop()</code> works the same way, keeping the application active and waiting for events to occur.</li>
+            </ul>
+          </li>
+        </ul>
+      </div> <!--/.small text-muted -->
     </div>
   </div>
 
@@ -91,7 +106,8 @@
         With nothing registered yet, the loop simply waits.
       </p>
       <p>
-        Add the required interpreter directive and header content at this point so you don't forget it later.
+        Add the required interpreter directive and header content (the shebang line plus a comment with name, date, 
+        and description) at this point so you don't forget it later.
       </p>
       <div class="small text-muted">turtle_playground.py</div>
 <!-- <pre class="bg-light border rounded p-3"><code>import turtle
@@ -252,6 +268,7 @@ class Painter(turtle.Turtle):
     screen.onclick(painter.go_to_click)</code></pre> -->
     <div class="d-flex justify-content-center">
       <img src="/py/images/Turtles-pt5b-py.png" alt="Python source code - step 5b" class="img-fluid border rounded" width="564">
+    </div>
     </div>
     <div class="card-footer">
       <strong>Checkpoint:</strong> clicking draws a line to the click point. After pressing Space, clicking moves the turtle without drawing.
@@ -420,6 +437,10 @@ class Painter(turtle.Turtle):
       </ul>
 
       <h3 class="h6">Write your name</h3>
+      <p>
+        Note: You can use either the <code>Painter</code> or <code>RainbowPainter</code> class for this step. The rainbow version is kinda fun or
+        at least interesting, but the plain version is easier to read.
+      </p>
       <p class="card-text mb-2">
         Press <kbd>x</kbd> to start with a clean canvas, then use the turtle to write your first name.
         Do not press <kbd>q</kbd> yet.
@@ -474,15 +495,15 @@ class Painter(turtle.Turtle):
 
   <!-- ===== Reflection ===== -->
   <div class="card mb-4">
-    <div class="card-header"><h2 class="h5 mb-0">Questions</h2></div>
+    <div class="card-header"><h2 class="h5 mb-0">Reflection Questions</h2></div>
     <div class="card-body">
       <ol class="mb-0">
         <li>What is the difference between calling <code>painter.move_forward()</code> yourself and registering it with <code>onkey</code>?</li>
         <li>Why do we write <code>painter.move_forward</code> without parentheses when registering it?</li>
         <li>What does <code>screen.mainloop()</code> do? What happens to the program without it?</li>
-        <li>In <code>RainbowPainter</code>, what does <code>super()</code> do? Why is it better than copying the parent’s code?</li>
+        <li>In <code>RainbowPainter</code>, what does <code>super()</code> do? Why is it better than copying the parent's code?</li>
         <li>Which tkinter features correspond to <code>onkey</code>, <code>ontimer</code>, and <code>mainloop</code>?</li>
-        <li><em>optional</em> Because this is a new exercise this semester, I'd love to hear any feedback. What did you like or dislike? 
+        <li><em>Optional:</em> Because this is a new exercise this semester, I'd love to hear any feedback. What did you like or dislike? 
           What would you change for future students? </li>
       </ol>
     </div>
@@ -572,8 +593,8 @@ class Painter(turtle.Turtle):
   <div class="card-header"><h2 class="h5 mb-0">What to Submit</h2></div>
   <div class="card-body">
     <ul class="mb-0">
-      <li>Your completed <code>turtle_playground.py</code> Checck the file header once more and make any necessary updates.</li>
-      <li>Your screenshot from Step 9 showing your first name (<code>name_turtle.png</code>)</li>
+      <li>Your completed <code>turtle_playground.py</code> (check that the file header is complete and accurate).</li>
+      <li>Your screenshot from Step 9 showing your first name (<code>firstname_lastname_turtle.png</code>)</li>
       <li>Written answers to the reflection questions</li>
       <!-- <li>If you attempted a challenge, a note saying which one and what you learned</li> -->
     </ul>
