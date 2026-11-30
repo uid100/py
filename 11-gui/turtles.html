@@ -48,9 +48,10 @@
         <dd>An event the program schedules for itself, to run some code after a delay.</dd>
       </dl>
       <p class="small text-muted mt-3 mb-0">
-        Turtle is built on tkinter, so this is the same event model you have already used:
-        <code>onkey</code>/<code>onclick</code> are like <code>bind</code>, <code>ontimer</code> is like <code>after</code>,
-        and <code>mainloop</code> is the same.
+        Turtle is built on tkinter, so this is the same event model you have already used and introduces a couple of new
+        methods. In tkinter, <code>bind</code> is used for key and mouse events, <code>after</code> is used for timer 
+        events, and <code>mainloop</code> is the same. In turtle, <code>onkey</code>/<code>onclick</code> are like 
+        <code>bind</code>, <code>ontimer</code> is like <code>after</code>, and <code>mainloop</code> will still be used.
       </p>
     </div>
   </div>
@@ -90,7 +91,7 @@
         With nothing registered yet, the loop simply waits.
       </p>
       <div class="small text-muted">turtle_playground.py</div>
-<pre class="bg-light border rounded p-3"><code>import turtle
+<!-- <pre class="bg-light border rounded p-3"><code>import turtle
 
 
 def main():
@@ -101,7 +102,11 @@ def main():
 
 
 if __name__ == "__main__":
-    main()</code></pre>
+    main()</code></pre> -->
+      <div class="d-flex justify-content-center">
+        <img src="Turtles-pt1-py.png" alt="Python source code - step 1" 
+          class="img-fluid border rounded" width="564">
+      </div>
     </div>
     <div class="card-footer">
       <strong>Checkpoint:</strong> a blank window opens and stays open until you close it.
@@ -120,7 +125,7 @@ if __name__ == "__main__":
         a <code>Painter</code> inside <code>main()</code>.
       </p>
       <div class="small text-muted">turtle_playground.py (add above <code>main</code>)</div>
-<pre class="bg-light border rounded p-3"><code>COLORS = ["black", "red", "orange", "green", "blue", "purple"]
+<!-- <pre class="bg-light border rounded p-3"><code>COLORS = ["black", "red", "orange", "green", "blue", "purple"]
 STEP = 20      # pixels moved per key press
 ANGLE = 15     # degrees turned per key press
 
@@ -136,9 +141,15 @@ class Painter(turtle.Turtle):
         self.apply_color()
 
     def apply_color(self):
-        self.color(COLORS[self.color_index])</code></pre>
+        self.color(COLORS[self.color_index])</code></pre> -->
+        <div class="d-flex justify-content-center">
+          <img src="Turtles-pt2a-py.png" alt="Python source code - step 2" class="img-fluid border rounded" width="564">
+        </div>
       <div class="small text-muted">turtle_playground.py (inside <code>main</code>, after the title line)</div>
-<pre class="bg-light border rounded p-3"><code>    painter = Painter()</code></pre>
+<!-- <pre class="bg-light border rounded p-3"><code>    painter = Painter()</code></pre> -->
+      <div class="d-flex justify-content-center">
+        <img src="Turtles-pt2b-py.png" alt="Python source code - step 2b" class="img-fluid border rounded" width="564">
+      </div>
     </div>
     <div class="card-footer">
       <strong>Checkpoint:</strong> a black turtle appears in the center of the window.
@@ -155,7 +166,7 @@ class Painter(turtle.Turtle):
         These methods will become your event handlers. Add them inside the <code>Painter</code> class.
       </p>
       <div class="small text-muted">turtle_playground.py (inside <code>Painter</code>)</div>
-<pre class="bg-light border rounded p-3"><code>    # --- event handlers ---
+<!-- <pre class="bg-light border rounded p-3"><code>    # --- event handlers ---
     def move_forward(self):
         self.forward(STEP)
 
@@ -166,7 +177,10 @@ class Painter(turtle.Turtle):
         self.left(ANGLE)
 
     def turn_right(self):
-        self.right(ANGLE)</code></pre>
+        self.right(ANGLE)</code></pre> -->
+      <div class="d-flex justify-content-center">
+        <img src="Turtles-pt3-py.png" alt="Python source code - step 3" class="img-fluid border rounded" width="564">
+      </div>
       <p class="card-text mb-0">
         <strong>Try it:</strong> temporarily add <code>painter.move_forward()</code> in <code>main()</code>
         before <code>mainloop()</code>. The turtle moves once, at startup, because <em>you</em> called the method.
@@ -189,11 +203,15 @@ class Painter(turtle.Turtle):
         after creating <code>painter</code> and before <code>mainloop()</code>.
       </p>
       <div class="small text-muted">turtle_playground.py (inside <code>main</code>)</div>
-<pre class="bg-light border rounded p-3"><code>    screen.onkey(painter.move_forward, "Up")
+<!-- <pre class="bg-light border rounded p-3"><code>    screen.onkey(painter.move_forward, "Up")
     screen.onkey(painter.move_backward, "Down")
     screen.onkey(painter.turn_left, "Left")
     screen.onkey(painter.turn_right, "Right")
-    screen.listen()      # required so the window receives key events</code></pre>
+    screen.listen()      # required so the window receives key events</code></pre> -->
+      <div class="d-flex justify-content-center">
+        <img src="Turtles-pt4-py.png" alt="Python source code - step 4" class="img-fluid border rounded" width="564">
+      </div>
+
       <div class="alert alert-info mb-0" role="note">
         Notice there are <strong>no parentheses</strong> after <code>painter.move_forward</code>. You are passing
         the method itself to be called later, not calling it now.
@@ -212,20 +230,25 @@ class Painter(turtle.Turtle):
     <div class="card-body">
       <p class="card-text">Add two more handler methods to <code>Painter</code>:</p>
       <div class="small text-muted">turtle_playground.py (inside <code>Painter</code>)</div>
-<pre class="bg-light border rounded p-3"><code>    def toggle_pen(self):
+<!-- <pre class="bg-light border rounded p-3"><code>    def toggle_pen(self):
         if self.isdown():
             self.penup()
         else:
             self.pendown()
 
     def go_to_click(self, x, y):
-        self.goto(x, y)</code></pre>
+        self.goto(x, y)</code></pre> -->
+        <div class="d-flex justify-content-center">
+          <img src="Turtles-pt5a-py.png" alt="Python source code - step 5a" class="img-fluid border rounded" width="564">
+        </div>
       <p class="card-text">
         Then register them in <code>main()</code> next to the other handlers. Mouse handlers receive the
         click position as <code>x</code> and <code>y</code>, which is why <code>go_to_click</code> takes two parameters.
       </p>
-<pre class="bg-light border rounded p-3"><code>    screen.onkey(painter.toggle_pen, "space")
-    screen.onclick(painter.go_to_click)</code></pre>
+<!-- <pre class="bg-light border rounded p-3"><code>    screen.onkey(painter.toggle_pen, "space")
+    screen.onclick(painter.go_to_click)</code></pre> -->
+    <div class="d-flex justify-content-center">
+      <img src="Turtles-pt5b-py.png" alt="Python source code - step 5b" class="img-fluid border rounded" width="564">
     </div>
     <div class="card-footer">
       <strong>Checkpoint:</strong> clicking draws a line to the click point. After pressing Space, clicking moves the turtle without drawing.
@@ -240,16 +263,22 @@ class Painter(turtle.Turtle):
     <div class="card-body">
       <p class="card-text">Add two more methods to <code>Painter</code>:</p>
       <div class="small text-muted">turtle_playground.py (inside <code>Painter</code>)</div>
-<pre class="bg-light border rounded p-3"><code>    def next_color(self):
+<!-- <pre class="bg-light border rounded p-3"><code>    def next_color(self):
         self.color_index = (self.color_index + 1) % len(COLORS)
         self.apply_color()
 
     def clear_drawing(self):
-        self.clear()</code></pre>
+        self.clear()</code></pre> -->
+        <div class="d-flex justify-content-center">
+          <img src="Turtles-pt6a-py.png" alt="Python source code - step 6a" class="img-fluid border rounded" width="564">
+        </div>
       <p class="card-text">Register them in <code>main()</code>, along with a quit key:</p>
-<pre class="bg-light border rounded p-3"><code>    screen.onkey(painter.next_color, "c")
+<!-- <pre class="bg-light border rounded p-3"><code>    screen.onkey(painter.next_color, "c")
     screen.onkey(painter.clear_drawing, "x")
-    screen.onkey(screen.bye, "q")</code></pre>
+    screen.onkey(screen.bye, "q")</code></pre> -->
+    <div class="d-flex justify-content-center">
+      <img src="Turtles-pt6b-py.png" alt="Python source code - step 6b" class="img-fluid border rounded" width="564">
+    </div>
       <p class="card-text mb-0">
         <strong>Think about it:</strong> what does the <code>%</code> operator do in <code>next_color</code>,
         and what would happen without it?
@@ -272,13 +301,15 @@ class Painter(turtle.Turtle):
         Add this inside <code>main()</code> before <code>screen.listen()</code>.
       </p>
       <div class="small text-muted">turtle_playground.py (inside <code>main</code>)</div>
-<pre class="bg-light border rounded p-3"><code>    def update_title():
+<!-- <pre class="bg-light border rounded p-3"><code>    def update_title():
         x, y = painter.position()
         pen = "down" if painter.isdown() else "up"
         screen.title(f"Turtle Playground | x={x:.0f} y={y:.0f} | pen {pen}")
         screen.ontimer(update_title, 200)
 
-    update_title()</code></pre>
+    update_title()</code></pre> -->
+    <div class="d-flex justify-content-center">
+      <img src="Turtles-pt7-py.png" alt="Python source code - step 7" class="img-fluid border rounded" width="564">
     </div>
     <div class="card-footer">
       <strong>Checkpoint:</strong> the window title updates as you move the turtle and toggle the pen.
@@ -296,12 +327,15 @@ class Painter(turtle.Turtle):
         a single method, calling the parent version with <code>super()</code>.
       </p>
       <div class="small text-muted">turtle_playground.py (above <code>main</code>)</div>
-<pre class="bg-light border rounded p-3"><code>class RainbowPainter(Painter):
+<!-- <pre class="bg-light border rounded p-3"><code>class RainbowPainter(Painter):
     """Same turtle, but it changes color on every step."""
 
     def move_forward(self):
         self.next_color()
-        super().move_forward()</code></pre>
+        super().move_forward()</code></pre> -->
+        <div class="d-flex justify-content-center">
+          <img src="Turtles-pt8-py.png" alt="Python source code - step 8" class="img-fluid border rounded" width="564">
+        </div>
       <p class="card-text mb-0">
         In <code>main()</code>, change <code>painter = Painter()</code> to <code>painter = RainbowPainter()</code>
         and run again. You did not change any of the <code>onkey</code> lines.
