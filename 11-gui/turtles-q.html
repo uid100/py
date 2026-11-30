@@ -1,0 +1,102 @@
+<!--
+  Lab: Turtle Event Playground (student handout, partial HTML)
+  - Assumes Bootstrap 5.x CSS is already loaded by the host page.
+  - No Bootstrap JavaScript is needed.
+  - Wrap in your own container/layout as needed.
+-->
+<section class="turtle-lab">
+
+  <!-- ===== Key terms ===== -->
+  <div class="card mb-4">
+    <div class="card-header"><h2 class="h5 mb-0">Key Terms</h2></div>
+    <div class="card-body">
+      <dl class="mb-0">
+        <dt>Event</dt>
+        <dd>Something that happens: a key is pressed, the mouse is clicked, a timer expires.</dd>
+        <dt>Event handler (callback)</dt>
+        <dd>A function or method you write and <em>register</em> so the system calls it when a particular event happens. You never call it yourself.</dd>
+        <dt>Event loop</dt>
+        <dd>The loop that waits for events and dispatches them to handlers. In turtle this is <code>screen.mainloop()</code>.</dd>
+        <dt>Timer event</dt>
+        <dd>An event the program schedules for itself, to run some code after a delay.</dd>
+      </dl>
+      <div class="small text-muted mt-3 mb-0">
+        <p>
+        Turtle graphics uses Tkinter behind the scenes, so many of the event-handling concepts are the same.
+        </p>
+        <ul>
+          <li>In Tkinter:
+            <ul>
+              <li><code>bind()</code> handles keyboard and mouse events.</li>
+              <li><code>after()</code> schedules timer events.</li>
+              <li><code>mainloop()</code> starts the event loop.</li>
+            </ul>
+          </li>
+          <li>In Turtle:
+            <ul>
+              <li><code>onkey()</code> and <code>onclick()</code> are used for keyboard and mouse events.</li>
+              <li><code>ontimer()</code> schedules timer events.</li>
+              <li><code>mainloop()</code> works the same way, keeping the application active and waiting for events to occur.</li>
+            </ul>
+          </li>
+        </ul>
+      </div> <!--/.small text-muted -->
+    </div>
+  </div>
+
+  <p>&nbsp;</p>
+  <hr>
+  <p>&nbsp;</p>
+
+  <!-- ===== Troubleshooting ===== -->
+  <div class="card mb-4">
+    <div class="card-header"><h2 class="h5 mb-0">Troubleshooting</h2></div>
+    <ul class="list-group list-group-flush">
+      <li class="list-group-item"><strong>Keys do nothing.</strong> Click the turtle window first so it has focus, and check that <code>screen.listen()</code> is present.</li>
+      <li class="list-group-item"><strong>Handler runs once at startup, or crashes.</strong> Look for parentheses: <code>painter.move_forward</code>, not <code>painter.move_forward()</code>.</li>
+      <li class="list-group-item"><strong>Window flashes and disappears.</strong> <code>screen.mainloop()</code> is missing or is not the last line in <code>main()</code>.</li>
+      <li class="list-group-item"><strong><code>ModuleNotFoundError: No module named 'tkinter'</code>.</strong> Tell your instructor; tkinter may need to be installed on this machine.</li>
+      <li class="list-group-item"><strong>Click handler raises a TypeError.</strong> Mouse handlers receive <code>x</code> and <code>y</code>, so the method must accept both.</li>
+    </ul>
+  </div>
+
+  <p>&nbsp;</p>
+  <hr>
+  <p>&nbsp;</p>
+
+  <!-- ===== Reflection ===== -->
+  <div class="card mb-4">
+    <div class="card-header"><h2 class="h5 mb-0">Reflection Questions</h2></div>
+    <div class="card-body">
+      <ol class="mb-0">
+        <li>What is the difference between calling <code>painter.move_forward()</code> yourself and registering it with <code>onkey</code>?</li>
+        <li>Why do we write <code>painter.move_forward</code> without parentheses when registering it?</li>
+        <li>What does <code>screen.mainloop()</code> do? What happens to the program without it?</li>
+        <li>In <code>RainbowPainter</code>, what does <code>super()</code> do? Why is it better than copying the parent's code?</li>
+        <li>Which tkinter features correspond to <code>onkey</code>, <code>ontimer</code>, and <code>mainloop</code>?</li>
+        <li><em>Optional:</em> Because this is a new exercise this semester, I'd love to hear any feedback. What did you like or dislike? 
+          What would you change for future students? </li>
+      </ol>
+    </div>
+  </div>
+
+  <p>&nbsp;</p>
+    <hr>
+  <p>&nbsp;</p>
+
+
+  <!-- ===== Submission ===== -->
+  <div class="card mb-4">
+  <div class="card-header"><h2 class="h5 mb-0">What to Submit</h2></div>
+  <div class="card-body">
+    <ul class="mb-0">
+      <li>Your completed <code>turtle_playground.py</code> (check that the file header is complete and accurate).</li>
+      <li>Your screenshot from Step 9 showing your first name (<code>firstname_lastname_turtle.png</code>)</li>
+      <li>Written answers to the reflection questions</li>
+      <!-- <li>If you attempted a challenge, a note saying which one and what you learned</li> -->
+    </ul>
+  </div>
+</div>
+
+
+</section>
