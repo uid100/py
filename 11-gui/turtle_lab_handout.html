@@ -1,0 +1,432 @@
+<!--
+  Lab: Turtle Event Playground (student handout, partial HTML)
+  - Assumes Bootstrap 5.x CSS is already loaded by the host page.
+  - No Bootstrap JavaScript is needed (hints use native <details>).
+  - Wrap in your own container/layout as needed.
+-->
+<section class="turtle-lab">
+
+  <!-- ===== Overview ===== -->
+  <div class="card mb-4 border-primary">
+    <div class="card-header bg-primary text-white">
+      <h2 class="h4 mb-0">Lab: Turtle Event Playground</h2>
+    </div>
+    <div class="card-body">
+      <p class="card-text">
+        Most of your programs so far ran from top to bottom and then stopped. In this lab you will build
+        an interactive drawing program with Python’s built-in <code>turtle</code> module that starts up
+        and then <em>waits for events</em>: key presses, mouse clicks, and a timer.
+      </p>
+      <h3 class="h6">Learning objectives</h3>
+      <ul>
+        <li>Explain what an event, an event handler (callback), and an event loop are.</li>
+        <li>Register handlers for keyboard, mouse, and timer events.</li>
+        <li>Extend a library class using inheritance and override one of its methods.</li>
+        <li>Compare turtle’s event model with the tkinter apps you have already seen.</li>
+      </ul>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item px-0"><strong>Prerequisites:</strong> classes, methods, inheritance, basic tkinter</li>
+        <li class="list-group-item px-0"><strong>Suggested time:</strong> 45–60 minutes</li>
+        <li class="list-group-item px-0"><strong>File to create:</strong> <code>turtle_playground.py</code></li>
+        <li class="list-group-item px-0"><strong>Install needed:</strong> none (standard library)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== Key terms ===== -->
+  <div class="card mb-4">
+    <div class="card-header"><h2 class="h5 mb-0">Key Terms</h2></div>
+    <div class="card-body">
+      <dl class="mb-0">
+        <dt>Event</dt>
+        <dd>Something that happens: a key is pressed, the mouse is clicked, a timer expires.</dd>
+        <dt>Event handler (callback)</dt>
+        <dd>A function or method you write and <em>register</em> so the system calls it when a particular event happens. You never call it yourself.</dd>
+        <dt>Event loop</dt>
+        <dd>The loop that waits for events and dispatches them to handlers. In turtle this is <code>screen.mainloop()</code>.</dd>
+        <dt>Timer event</dt>
+        <dd>An event the program schedules for itself, to run some code after a delay.</dd>
+      </dl>
+      <p class="small text-muted mt-3 mb-0">
+        Turtle is built on tkinter, so this is the same event model you have already used:
+        <code>onkey</code>/<code>onclick</code> are like <code>bind</code>, <code>ontimer</code> is like <code>after</code>,
+        and <code>mainloop</code> is the same.
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== Target behavior ===== -->
+  <div class="card mb-4">
+    <div class="card-header"><h2 class="h5 mb-0">What You Are Building</h2></div>
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead>
+            <tr><th scope="col">Input</th><th scope="col">Result</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Up / Down arrow</td><td>Move forward / backward</td></tr>
+            <tr><td>Left / Right arrow</td><td>Turn left / right</td></tr>
+            <tr><td>Space</td><td>Lift or lower the pen</td></tr>
+            <tr><td><kbd>c</kbd></td><td>Cycle to the next color</td></tr>
+            <tr><td><kbd>x</kbd></td><td>Clear the drawing</td></tr>
+            <tr><td><kbd>q</kbd></td><td>Quit</td></tr>
+            <tr><td>Mouse click</td><td>Send the turtle to the clicked point</td></tr>
+            <tr><td>(automatic)</td><td>Title bar shows position and pen state, updated by a timer</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Step 1 ===== -->
+  <div class="card mb-4">
+    <div class="card-header">
+      <span class="badge bg-secondary me-2">Step 1</span>Open an empty window
+    </div>
+    <div class="card-body">
+      <p class="card-text">
+        Create <code>turtle_playground.py</code>. Get a screen, set its size and title, and start the event loop.
+        With nothing registered yet, the loop simply waits.
+      </p>
+      <div class="small text-muted">turtle_playground.py</div>
+<pre class="bg-light border rounded p-3"><code>import turtle
+
+
+def main():
+    screen = turtle.Screen()
+    screen.setup(700, 500)
+    screen.title("Turtle Event Playground")
+    screen.mainloop()    # the event loop: waits for events
+
+
+if __name__ == "__main__":
+    main()</code></pre>
+    </div>
+    <div class="card-footer">
+      <strong>Checkpoint:</strong> a blank window opens and stays open until you close it.
+    </div>
+  </div>
+
+  <!-- ===== Step 2 ===== -->
+  <div class="card mb-4">
+    <div class="card-header">
+      <span class="badge bg-secondary me-2">Step 2</span>Create the Painter class
+    </div>
+    <div class="card-body">
+      <p class="card-text">
+        Rather than using a plain turtle, you will write your own class that <em>inherits</em> from
+        <code>turtle.Turtle</code>. Add the constants and the class above <code>main()</code>, then create
+        a <code>Painter</code> inside <code>main()</code>.
+      </p>
+      <div class="small text-muted">turtle_playground.py (add above <code>main</code>)</div>
+<pre class="bg-light border rounded p-3"><code>COLORS = ["black", "red", "orange", "green", "blue", "purple"]
+STEP = 20      # pixels moved per key press
+ANGLE = 15     # degrees turned per key press
+
+
+class Painter(turtle.Turtle):
+    """A Turtle that knows how to respond to user events."""
+
+    def __init__(self):
+        super().__init__(shape="turtle")
+        self.color_index = 0
+        self.speed(0)
+        self.pensize(3)
+        self.apply_color()
+
+    def apply_color(self):
+        self.color(COLORS[self.color_index])</code></pre>
+      <div class="small text-muted">turtle_playground.py (inside <code>main</code>, after the title line)</div>
+<pre class="bg-light border rounded p-3"><code>    painter = Painter()</code></pre>
+    </div>
+    <div class="card-footer">
+      <strong>Checkpoint:</strong> a black turtle appears in the center of the window.
+    </div>
+  </div>
+
+  <!-- ===== Step 3 ===== -->
+  <div class="card mb-4">
+    <div class="card-header">
+      <span class="badge bg-secondary me-2">Step 3</span>Write the movement methods
+    </div>
+    <div class="card-body">
+      <p class="card-text">
+        These methods will become your event handlers. Add them inside the <code>Painter</code> class.
+      </p>
+      <div class="small text-muted">turtle_playground.py (inside <code>Painter</code>)</div>
+<pre class="bg-light border rounded p-3"><code>    # --- event handlers ---
+    def move_forward(self):
+        self.forward(STEP)
+
+    def move_backward(self):
+        self.backward(STEP)
+
+    def turn_left(self):
+        self.left(ANGLE)
+
+    def turn_right(self):
+        self.right(ANGLE)</code></pre>
+      <p class="card-text mb-0">
+        <strong>Try it:</strong> temporarily add <code>painter.move_forward()</code> in <code>main()</code>
+        before <code>mainloop()</code>. The turtle moves once, at startup, because <em>you</em> called the method.
+        Remove that line before continuing. Next, you will let the user trigger it instead.
+      </p>
+    </div>
+    <div class="card-footer">
+      <strong>Checkpoint:</strong> you can explain why calling a method yourself is different from registering it as a handler.
+    </div>
+  </div>
+
+  <!-- ===== Step 4 ===== -->
+  <div class="card mb-4">
+    <div class="card-header">
+      <span class="badge bg-secondary me-2">Step 4</span>Register keyboard events
+    </div>
+    <div class="card-body">
+      <p class="card-text">
+        Tell the screen which method to call for which key. Add these lines in <code>main()</code>,
+        after creating <code>painter</code> and before <code>mainloop()</code>.
+      </p>
+      <div class="small text-muted">turtle_playground.py (inside <code>main</code>)</div>
+<pre class="bg-light border rounded p-3"><code>    screen.onkey(painter.move_forward, "Up")
+    screen.onkey(painter.move_backward, "Down")
+    screen.onkey(painter.turn_left, "Left")
+    screen.onkey(painter.turn_right, "Right")
+    screen.listen()      # required so the window receives key events</code></pre>
+      <div class="alert alert-info mb-0" role="note">
+        Notice there are <strong>no parentheses</strong> after <code>painter.move_forward</code>. You are passing
+        the method itself to be called later, not calling it now.
+      </div>
+    </div>
+    <div class="card-footer">
+      <strong>Checkpoint:</strong> click the turtle window, then use the arrow keys to drive the turtle and draw lines.
+    </div>
+  </div>
+
+  <!-- ===== Step 5 ===== -->
+  <div class="card mb-4">
+    <div class="card-header">
+      <span class="badge bg-secondary me-2">Step 5</span>Add the pen toggle and mouse click
+    </div>
+    <div class="card-body">
+      <p class="card-text">Add two more handler methods to <code>Painter</code>:</p>
+      <div class="small text-muted">turtle_playground.py (inside <code>Painter</code>)</div>
+<pre class="bg-light border rounded p-3"><code>    def toggle_pen(self):
+        if self.isdown():
+            self.penup()
+        else:
+            self.pendown()
+
+    def go_to_click(self, x, y):
+        self.goto(x, y)</code></pre>
+      <p class="card-text">
+        Then register them in <code>main()</code> next to the other handlers. Mouse handlers receive the
+        click position as <code>x</code> and <code>y</code>, which is why <code>go_to_click</code> takes two parameters.
+      </p>
+<pre class="bg-light border rounded p-3"><code>    screen.onkey(painter.toggle_pen, "space")
+    screen.onclick(painter.go_to_click)</code></pre>
+    </div>
+    <div class="card-footer">
+      <strong>Checkpoint:</strong> clicking draws a line to the click point. After pressing Space, clicking moves the turtle without drawing.
+    </div>
+  </div>
+
+  <!-- ===== Step 6 ===== -->
+  <div class="card mb-4">
+    <div class="card-header">
+      <span class="badge bg-secondary me-2">Step 6</span>Colors, clear, and quit
+    </div>
+    <div class="card-body">
+      <p class="card-text">Add two more methods to <code>Painter</code>:</p>
+      <div class="small text-muted">turtle_playground.py (inside <code>Painter</code>)</div>
+<pre class="bg-light border rounded p-3"><code>    def next_color(self):
+        self.color_index = (self.color_index + 1) % len(COLORS)
+        self.apply_color()
+
+    def clear_drawing(self):
+        self.clear()</code></pre>
+      <p class="card-text">Register them in <code>main()</code>, along with a quit key:</p>
+<pre class="bg-light border rounded p-3"><code>    screen.onkey(painter.next_color, "c")
+    screen.onkey(painter.clear_drawing, "x")
+    screen.onkey(screen.bye, "q")</code></pre>
+      <p class="card-text mb-0">
+        <strong>Think about it:</strong> what does the <code>%</code> operator do in <code>next_color</code>,
+        and what would happen without it?
+      </p>
+    </div>
+    <div class="card-footer">
+      <strong>Checkpoint:</strong> <kbd>c</kbd> cycles through six colors, <kbd>x</kbd> erases the drawing, <kbd>q</kbd> closes the window.
+    </div>
+  </div>
+
+  <!-- ===== Step 7 ===== -->
+  <div class="card mb-4">
+    <div class="card-header">
+      <span class="badge bg-secondary me-2">Step 7</span>Add a timer event
+    </div>
+    <div class="card-body">
+      <p class="card-text">
+        Not every event comes from the user. <code>screen.ontimer(function, milliseconds)</code> asks the
+        event loop to call a function once after a delay. To make it repeat, the function schedules itself again.
+        Add this inside <code>main()</code> before <code>screen.listen()</code>.
+      </p>
+      <div class="small text-muted">turtle_playground.py (inside <code>main</code>)</div>
+<pre class="bg-light border rounded p-3"><code>    def update_title():
+        x, y = painter.position()
+        pen = "down" if painter.isdown() else "up"
+        screen.title(f"Turtle Playground | x={x:.0f} y={y:.0f} | pen {pen}")
+        screen.ontimer(update_title, 200)
+
+    update_title()</code></pre>
+    </div>
+    <div class="card-footer">
+      <strong>Checkpoint:</strong> the window title updates as you move the turtle and toggle the pen.
+    </div>
+  </div>
+
+  <!-- ===== Step 8 ===== -->
+  <div class="card mb-4">
+    <div class="card-header">
+      <span class="badge bg-secondary me-2">Step 8</span>Extend Painter with inheritance
+    </div>
+    <div class="card-body">
+      <p class="card-text">
+        Add a subclass below <code>Painter</code> (above <code>main()</code>). It reuses everything and overrides
+        a single method, calling the parent version with <code>super()</code>.
+      </p>
+      <div class="small text-muted">turtle_playground.py (above <code>main</code>)</div>
+<pre class="bg-light border rounded p-3"><code>class RainbowPainter(Painter):
+    """Same turtle, but it changes color on every step."""
+
+    def move_forward(self):
+        self.next_color()
+        super().move_forward()</code></pre>
+      <p class="card-text mb-0">
+        In <code>main()</code>, change <code>painter = Painter()</code> to <code>painter = RainbowPainter()</code>
+        and run again. You did not change any of the <code>onkey</code> lines.
+      </p>
+    </div>
+    <div class="card-footer">
+      <strong>Checkpoint:</strong> the Up arrow now draws in a different color on every step.
+    </div>
+  </div>
+
+  <!-- ===== Troubleshooting ===== -->
+  <div class="card mb-4">
+    <div class="card-header"><h2 class="h5 mb-0">Troubleshooting</h2></div>
+    <ul class="list-group list-group-flush">
+      <li class="list-group-item"><strong>Keys do nothing.</strong> Click the turtle window first so it has focus, and check that <code>screen.listen()</code> is present.</li>
+      <li class="list-group-item"><strong>Handler runs once at startup, or crashes.</strong> Look for parentheses: <code>painter.move_forward</code>, not <code>painter.move_forward()</code>.</li>
+      <li class="list-group-item"><strong>Window flashes and disappears.</strong> <code>screen.mainloop()</code> is missing or is not the last line in <code>main()</code>.</li>
+      <li class="list-group-item"><strong><code>ModuleNotFoundError: No module named 'tkinter'</code>.</strong> Tell your instructor; tkinter may need to be installed on this machine.</li>
+      <li class="list-group-item"><strong>Click handler raises a TypeError.</strong> Mouse handlers receive <code>x</code> and <code>y</code>, so the method must accept both.</li>
+    </ul>
+  </div>
+
+  <!-- ===== Reflection ===== -->
+  <div class="card mb-4">
+    <div class="card-header"><h2 class="h5 mb-0">Reflection Questions</h2></div>
+    <div class="card-body">
+      <ol class="mb-0">
+        <li>What is the difference between calling <code>painter.move_forward()</code> yourself and registering it with <code>onkey</code>?</li>
+        <li>Why do we write <code>painter.move_forward</code> without parentheses when registering it?</li>
+        <li>What does <code>screen.mainloop()</code> do? What happens to the program without it?</li>
+        <li>In <code>RainbowPainter</code>, what does <code>super()</code> do? Why is it better than copying the parent’s code?</li>
+        <li>Which tkinter features correspond to <code>onkey</code>, <code>ontimer</code>, and <code>mainloop</code>?</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ===== Challenges ===== -->
+  <div class="card mb-4 border-warning">
+    <div class="card-header bg-warning">
+      <h2 class="h5 mb-0">Challenge Extensions</h2>
+    </div>
+    <div class="list-group list-group-flush">
+
+      <div class="list-group-item">
+        <h3 class="h6">
+          <span class="badge bg-success me-2">Easier</span>Challenge 1: DotPainter and stamps
+        </h3>
+        <p class="mb-2">
+          Write a second subclass, <code>DotPainter</code>, that overrides <code>move_forward</code> so the turtle
+          leaves a dot at each step instead of a continuous line. Then add a key that leaves a stamp of the turtle shape
+          at its current position.
+        </p>
+        <details>
+          <summary>Hint</summary>
+          <p class="mt-2 mb-0">
+            Look up <code>dot()</code>, <code>stamp()</code>, and <code>penup()</code> in the turtle documentation.
+            Remember to restore the pen state your subclass changes, or the toggle key will behave oddly.
+          </p>
+        </details>
+      </div>
+
+      <div class="list-group-item">
+        <h3 class="h6">
+          <span class="badge bg-warning text-dark me-2">Medium</span>Challenge 2: Help text you can show and hide
+        </h3>
+        <p class="mb-2">
+          Move the controls list into a string constant named <code>HELP_TEXT</code> near the top of the file,
+          and let the user press <kbd>h</kbd> to see it. Build it two ways and compare them:
+        </p>
+        <ul class="mb-2">
+          <li><strong>Part A:</strong> show it in a pop-up dialog.</li>
+          <li><strong>Part B:</strong> draw it on the turtle screen so that <kbd>h</kbd> toggles it on and off.</li>
+        </ul>
+        <p class="mb-2">
+          While the help is showing, what happens to your drawing program in each version? Which feels better to use?
+        </p>
+        <details>
+          <summary>Hint for Part A</summary>
+          <p class="mt-2 mb-0">
+            Turtle is built on tkinter. Try <code>from tkinter import messagebox</code> and
+            <code>messagebox.showinfo(title, message)</code> inside a new handler method.
+          </p>
+        </details>
+        <details>
+          <summary>Hint for Part B</summary>
+          <p class="mt-2 mb-0">
+            Create a second, hidden turtle (pen up, <code>hideturtle()</code>) whose only job is to
+            <code>write()</code> the help text. Use <code>clear()</code> to remove it, and keep a True/False
+            attribute that records whether the help is currently showing.
+          </p>
+        </details>
+      </div>
+
+      <div class="list-group-item">
+        <h3 class="h6">
+          <span class="badge bg-danger me-2">Harder</span>Challenge 3: Switch painters while the program runs
+        </h3>
+        <p class="mb-2">
+          Let the user press <kbd>r</kbd> to switch between normal and rainbow behavior without restarting.
+          The turtle should keep its position, heading, and drawing when you switch.
+        </p>
+        <details>
+          <summary>Hint</summary>
+          <p class="mt-2 mb-0">
+            Each <code>onkey</code> call is bound to one specific object. Think about what happens if the key
+            handlers always go through something that can change, such as a variable holding the current
+            painter, or a flag that a single handler checks. Compare the two designs: which one is simpler,
+            and which one makes better use of inheritance?
+          </p>
+        </details>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== Submission ===== -->
+  <div class="card mb-4">
+    <div class="card-header"><h2 class="h5 mb-0">What to Submit</h2></div>
+    <div class="card-body">
+      <ul class="mb-0">
+        <li>Your completed <code>turtle_playground.py</code></li>
+        <li>Written answers to the reflection questions</li>
+        <li>If you attempted a challenge, a note saying which one and what you learned</li>
+      </ul>
+    </div>
+  </div>
+
+</section>
