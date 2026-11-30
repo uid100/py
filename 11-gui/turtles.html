@@ -58,7 +58,7 @@
 
   <!-- ===== Target behavior ===== -->
   <div class="card mb-4">
-    <div class="card-header"><h2 class="h5 mb-0">What You Are Building</h2></div>
+    <div class="card-header"><h2 class="h5 mb-0">What You Are Building (Controls)</h2></div>
     <div class="card-body">
       <div class="table-responsive">
         <table class="table table-sm align-middle mb-0">
@@ -104,7 +104,7 @@ def main():
 if __name__ == "__main__":
     main()</code></pre> -->
       <div class="d-flex justify-content-center">
-        <img src="Turtles-pt1-py.png" alt="Python source code - step 1" 
+        <img src="/py/images/Turtles-pt1-py.png" alt="Python source code - step 1" 
           class="img-fluid border rounded" width="564">
       </div>
     </div>
@@ -143,12 +143,12 @@ class Painter(turtle.Turtle):
     def apply_color(self):
         self.color(COLORS[self.color_index])</code></pre> -->
         <div class="d-flex justify-content-center">
-          <img src="Turtles-pt2a-py.png" alt="Python source code - step 2" class="img-fluid border rounded" width="564">
+          <img src="/py/images/Turtles-pt2a-py.png" alt="Python source code - step 2" class="img-fluid border rounded" width="564">
         </div>
       <div class="small text-muted">turtle_playground.py (inside <code>main</code>, after the title line)</div>
 <!-- <pre class="bg-light border rounded p-3"><code>    painter = Painter()</code></pre> -->
       <div class="d-flex justify-content-center">
-        <img src="Turtles-pt2b-py.png" alt="Python source code - step 2b" class="img-fluid border rounded" width="564">
+        <img src="/py/images/Turtles-pt2b-py.png" alt="Python source code - step 2b" class="img-fluid border rounded" width="564">
       </div>
     </div>
     <div class="card-footer">
@@ -179,7 +179,7 @@ class Painter(turtle.Turtle):
     def turn_right(self):
         self.right(ANGLE)</code></pre> -->
       <div class="d-flex justify-content-center">
-        <img src="Turtles-pt3-py.png" alt="Python source code - step 3" class="img-fluid border rounded" width="564">
+        <img src="/py/images/Turtles-pt3-py.png" alt="Python source code - step 3" class="img-fluid border rounded" width="564">
       </div>
       <p class="card-text mb-0">
         <strong>Try it:</strong> temporarily add <code>painter.move_forward()</code> in <code>main()</code>
@@ -209,7 +209,7 @@ class Painter(turtle.Turtle):
     screen.onkey(painter.turn_right, "Right")
     screen.listen()      # required so the window receives key events</code></pre> -->
       <div class="d-flex justify-content-center">
-        <img src="Turtles-pt4-py.png" alt="Python source code - step 4" class="img-fluid border rounded" width="564">
+        <img src="/py/images/Turtles-pt4-py.png" alt="Python source code - step 4" class="img-fluid border rounded" width="564">
       </div>
 
       <div class="alert alert-info mb-0" role="note">
@@ -239,7 +239,7 @@ class Painter(turtle.Turtle):
     def go_to_click(self, x, y):
         self.goto(x, y)</code></pre> -->
         <div class="d-flex justify-content-center">
-          <img src="Turtles-pt5a-py.png" alt="Python source code - step 5a" class="img-fluid border rounded" width="564">
+          <img src="/py/images/Turtles-pt5a-py.png" alt="Python source code - step 5a" class="img-fluid border rounded" width="564">
         </div>
       <p class="card-text">
         Then register them in <code>main()</code> next to the other handlers. Mouse handlers receive the
@@ -248,7 +248,7 @@ class Painter(turtle.Turtle):
 <!-- <pre class="bg-light border rounded p-3"><code>    screen.onkey(painter.toggle_pen, "space")
     screen.onclick(painter.go_to_click)</code></pre> -->
     <div class="d-flex justify-content-center">
-      <img src="Turtles-pt5b-py.png" alt="Python source code - step 5b" class="img-fluid border rounded" width="564">
+      <img src="/py/images/Turtles-pt5b-py.png" alt="Python source code - step 5b" class="img-fluid border rounded" width="564">
     </div>
     <div class="card-footer">
       <strong>Checkpoint:</strong> clicking draws a line to the click point. After pressing Space, clicking moves the turtle without drawing.
@@ -270,14 +270,14 @@ class Painter(turtle.Turtle):
     def clear_drawing(self):
         self.clear()</code></pre> -->
         <div class="d-flex justify-content-center">
-          <img src="Turtles-pt6a-py.png" alt="Python source code - step 6a" class="img-fluid border rounded" width="564">
+          <img src="/py/images/Turtles-pt6a-py.png" alt="Python source code - step 6a" class="img-fluid border rounded" width="564">
         </div>
       <p class="card-text">Register them in <code>main()</code>, along with a quit key:</p>
 <!-- <pre class="bg-light border rounded p-3"><code>    screen.onkey(painter.next_color, "c")
     screen.onkey(painter.clear_drawing, "x")
     screen.onkey(screen.bye, "q")</code></pre> -->
     <div class="d-flex justify-content-center">
-      <img src="Turtles-pt6b-py.png" alt="Python source code - step 6b" class="img-fluid border rounded" width="564">
+      <img src="/py/images/Turtles-pt6b-py.png" alt="Python source code - step 6b" class="img-fluid border rounded" width="564">
     </div>
       <p class="card-text mb-0">
         <strong>Think about it:</strong> what does the <code>%</code> operator do in <code>next_color</code>,
@@ -309,7 +309,7 @@ class Painter(turtle.Turtle):
 
     update_title()</code></pre> -->
     <div class="d-flex justify-content-center">
-      <img src="Turtles-pt7-py.png" alt="Python source code - step 7" class="img-fluid border rounded" width="564">
+      <img src="/py/images/Turtles-pt7-py.png" alt="Python source code - step 7" class="img-fluid border rounded" width="564">
     </div>
     <div class="card-footer">
       <strong>Checkpoint:</strong> the window title updates as you move the turtle and toggle the pen.
@@ -334,7 +334,7 @@ class Painter(turtle.Turtle):
         self.next_color()
         super().move_forward()</code></pre> -->
         <div class="d-flex justify-content-center">
-          <img src="Turtles-pt8-py.png" alt="Python source code - step 8" class="img-fluid border rounded" width="564">
+          <img src="/py/images/Turtles-pt8-py.png" alt="Python source code - step 8" class="img-fluid border rounded" width="564">
         </div>
       <p class="card-text mb-0">
         In <code>main()</code>, change <code>painter = Painter()</code> to <code>painter = RainbowPainter()</code>
