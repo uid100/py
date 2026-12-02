@@ -75,6 +75,10 @@ class RainbowPainter(Painter):
         self.next_color()
         super().move_forward()
 
+    def go_to_click(self, x, y):
+        self.next_color()
+        return super().go_to_click(x, y)
+
 
 def main():
     screen = turtle.Screen()
